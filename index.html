@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Lage Ost – Tageskarten 1941/42</title>
 <style>
-  html,body{margin:0;height:100%;background:#2b2b2b;color:#eee;font:14px -apple-system,Helvetica,Arial,sans-serif;overflow:hidden}
+  html,body{margin:0;height:100%;overscroll-behavior:none;touch-action:none;-webkit-tap-highlight-color:transparent;background:#2b2b2b;color:#eee;font:14px -apple-system,Helvetica,Arial,sans-serif;overflow:hidden}
   #buehne{position:absolute;inset:0 0 64px 0;overflow:hidden;cursor:grab;background:#f4f1ea;touch-action:none}
   #buehne.zieht{cursor:grabbing}
   #inhalt{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -14,10 +14,11 @@
   #datum{font-size:20px;font-weight:600;min-width:190px}
   @media (max-width:900px){#datum{font-size:16px;min-width:150px}#tempo,#info{display:none}#leiste{gap:6px;padding:0 8px}button{padding:8px 12px}}
   @media (pointer:coarse){#hilfe{display:none}}
-  @media (max-width:600px){#buehne{bottom:100px}#leiste{height:100px;flex-wrap:wrap;align-content:center;row-gap:8px}#regler{flex:1 1 100%;order:5}#springe{display:none}#datum{min-width:0}}
+  #regler{touch-action:pan-x}
+  @media (max-width:600px){#zurueck,#vor,#spiel{min-width:52px;height:44px;font-size:18px}#buehne{bottom:calc(100px + env(safe-area-inset-bottom))}#leiste{padding-bottom:env(safe-area-inset-bottom);height:calc(100px + env(safe-area-inset-bottom));flex-wrap:wrap;align-content:center;row-gap:8px}#regler{flex:1 1 100%;order:5}#springe{display:none}#datum{min-width:0}}
   #heim{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#eee;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:13px}
   #regler{flex:1}
-  button{background:#3a3a3a;color:#eee;border:1px solid #555;border-radius:5px;padding:6px 10px;font-size:15px;cursor:pointer}
+  button{touch-action:manipulation;background:#3a3a3a;color:#eee;border:1px solid #555;border-radius:5px;padding:6px 10px;font-size:15px;cursor:pointer}
   button:hover{background:#4a4a4a}
   select,input[type=date]{background:#3a3a3a;color:#eee;border:1px solid #555;border-radius:5px;padding:5px}
   #hilfe{position:absolute;right:12px;top:10px;background:rgba(0,0,0,.6);padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.5}
@@ -95,6 +96,10 @@ window.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'&&e.target.t
   if(e.key==='ArrowRight'){zeige(idx+1);e.preventDefault();} else if(e.key==='ArrowLeft'){zeige(idx-1);e.preventDefault();}
   else if(e.key===' '){spiel();e.preventDefault();} });
 window.addEventListener('resize',gesamt);
+// mobil-v1: iOS-Seitenzoom und Verrutschen verhindern
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,ev=>ev.preventDefault(),{passive:false}));
+let letzterT=0; document.addEventListener('touchend',ev=>{const n=Date.now(); if(n-letzterT<350&&!buehne.contains(ev.target)) ev.preventDefault(); letzterT=n},{passive:false});
+addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)});
 imgs.forEach(im=>{im.width=LEINWAND.breite;im.height=LEINWAND.hoehe;});
 gesamt();
 const start=TAGE.findIndex(t=>t.datum>='1941-12-07'); zeige(start<0?0:start);
