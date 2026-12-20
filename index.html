@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Lage Ost – Tageskarten 1941/42</title>
 <style>
   html,body{margin:0;height:100%;overscroll-behavior:none;touch-action:none;-webkit-tap-highlight-color:transparent;background:#2b2b2b;color:#eee;font:14px -apple-system,Helvetica,Arial,sans-serif;overflow:hidden}
@@ -104,5 +104,7 @@ imgs.forEach(im=>{im.width=LEINWAND.breite;im.height=LEINWAND.hoehe;});
 gesamt();
 const start=TAGE.findIndex(t=>t.datum>='1941-12-07'); zeige(start<0?0:start);
 </script>
+<!-- mobil-v2 -->
+<script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.scale&&e.scale!==1)e.preventDefault()},{passive:false});</script>
 </body>
 </html>
