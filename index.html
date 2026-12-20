@@ -98,7 +98,7 @@ window.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'&&e.target.t
 window.addEventListener('resize',gesamt);
 // mobil-v1: iOS-Seitenzoom und Verrutschen verhindern
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,ev=>ev.preventDefault(),{passive:false}));
-let letzterT=0; document.addEventListener('touchend',ev=>{const n=Date.now(); if(n-letzterT<350&&!buehne.contains(ev.target)) ev.preventDefault(); letzterT=n},{passive:false});
+
 addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)});
 imgs.forEach(im=>{im.width=LEINWAND.breite;im.height=LEINWAND.hoehe;});
 gesamt();
